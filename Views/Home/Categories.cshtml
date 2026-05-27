@@ -1,0 +1,73 @@
+﻿@{
+    ViewData["Title"] = "Book Categories";
+}
+
+<style>
+    .categories-page {
+        background-image: url('/images/background.png') !important;
+        background-size: cover !important;
+        background-position: center !important;
+        background-attachment: fixed !important;
+        min-height: 100vh;
+        padding: 140px 0 100px 0;
+        position: relative;
+    }
+
+    .category-container {
+        background: rgba(0, 0, 0, 0.4);
+        padding: 40px 20px;
+        border-radius: 15px;
+        backdrop-filter: blur(5px);
+    }
+
+    .category-card {
+        background: white;
+        color: #333;
+        border-radius: 12px;
+        padding: 35px 20px;
+        text-align: center;
+        font-size: 1.5rem;
+        font-weight: 600;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+</style>
+
+<div class="categories-page">
+    <div class="container">
+        <div class="category-container">
+            <h1 class="text-center mb-5" style="color: white; text-shadow: 3px 3px 10px rgba(0,0,0,0.8);">
+                Book Categories
+            </h1>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-3 col-sm-6">
+                    <a href="/Home/Category?category=Fiction" class="text-decoration-none">
+                        <div class="category-card">Fiction</div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <a href="/Home/Category?category=Horror" class="text-decoration-none">
+                        <div class="category-card">Horror</div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <a href="/Home/Category?category=Romance" class="text-decoration-none">
+                        <div class="category-card">Romance</div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <a href="/Home/Category?category=Self Help" class="text-decoration-none">
+                        <div class="category-card">Self Help</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

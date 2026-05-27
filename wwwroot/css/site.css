@@ -1,0 +1,383 @@
+html {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #f4f4f4;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* MAIN */
+
+main {
+    flex: 1;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: #ef7d00;
+    padding: 20px 0;
+}
+
+.navbar-brand {
+    color: white !important;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: white !important;
+    margin-left: 20px;
+    font-size: 18px;
+}
+
+    .nav-link:hover {
+        color: #ffe0b2 !important;
+    }
+
+/* HERO SECTION */
+
+.hero-section {
+    height: 85vh;
+    background: linear-gradient(rgba(239,125,0,0.7), rgba(239,125,0,0.7)), url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1600&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 25px;
+    line-height: 1.6;
+}
+
+.hero-btn {
+    margin-top: 30px;
+    padding: 15px 40px;
+    border: none;
+    background: white;
+    color: #ef7d00;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+    .hero-btn:hover {
+        background: #222;
+        color: white;
+    }
+
+/* ABOUT SECTION */
+
+.about-section {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    padding: 100px 20px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+    .about-text h2 {
+        font-size: 60px;
+    }
+
+    .about-text p {
+        font-size: 22px;
+        line-height: 1.7;
+    }
+
+.small-title {
+    color: gray;
+    font-size: 14px !important;
+    letter-spacing: 2px;
+}
+
+.about-image {
+    flex: 1;
+}
+
+    .about-image img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+.map-btn {
+    padding: 15px 30px;
+    background: #ef7d00;
+    color: white;
+    border: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+    .map-btn:hover {
+        background: #d96d00;
+    }
+
+/* GALLERY */
+
+.gallery {
+    padding-bottom: 100px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+    .gallery-grid img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+        }
+
+/* PAGE SECTION */
+
+.page-section {
+    padding: 100px 20px;
+}
+
+/* CATEGORY CARD */
+
+.category-card {
+    background: white;
+    padding: 50px;
+    text-align: center;
+    border-radius: 10px;
+    font-size: 25px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+    .category-card:hover {
+        background: #ef7d00;
+        color: white;
+        transform: translateY(-8px);
+    }
+
+/* BOOK LIST */
+
+.book-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    height: 100%;
+}
+
+    .book-card:hover {
+        transform: translateY(-10px);
+    }
+
+.book-image {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.book-info {
+    padding: 20px;
+}
+
+    .book-info h4 {
+        margin-top: 10px;
+        font-size: 22px;
+        color: #222;
+    }
+
+    .book-info p {
+        color: gray;
+    }
+
+.book-category {
+    background: #ffe0b2;
+    color: #ef7d00;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.rating {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.buy-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #ef7d00;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+    .buy-btn:hover {
+        background: #d96d00;
+    }
+
+/* TABLE */
+
+.table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* FOOTER */
+
+footer {
+    background: white;
+    padding: 20px 0;
+    border-top: 1px solid #ddd;
+    margin-top: auto;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+    .footer-container div {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .footer-container p {
+        margin: 2px 0;
+    }
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:768px) {
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-content p {
+        font-size: 18px;
+    }
+
+    .about-section {
+        flex-direction: column;
+    }
+
+    .about-text h2 {
+        font-size: 40px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .navbar-brand {
+        font-size: 28px;
+    }
+}
+/* BOOK DETAILS */
+
+.details-image {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.details-category {
+    background: #ffe0b2;
+    color: #ef7d00;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.details-rating {
+    font-size: 22px;
+}
+
+.details-price {
+    color: #ef7d00;
+    font-weight: bold;
+}
+
+.details-description {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #444;
+}
+
+.stock-box {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    width: 220px;
+}
+
+.details-btn {
+    padding: 15px 40px;
+    border: none;
+    background: #ef7d00;
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+    .details-btn:hover {
+        background: #d96d00;
+    }
+
+/* REVIEWS */
+
+.reviews-section {
+    margin-top: 80px;
+}
+
+.review-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}

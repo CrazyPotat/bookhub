@@ -1,0 +1,85 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container page-section">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-5">
+
+            <div class="book-card p-4">
+
+                <h1 class="text-center mb-4">
+                    Login 🔐
+                </h1>
+
+                <form method="post">
+
+                    <div class="mb-3">
+
+                        <label>
+                            Username
+                        </label>
+
+                        <input type="text"
+                               name="username"
+                               class="form-control"
+                               required />
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <input type="password"
+                               name="password"
+                               class="form-control"
+                               required />
+
+                    </div>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+
+                            @ViewBag.Error
+
+                        </div>
+                    }
+
+                    <button type="submit"
+                            class="buy-btn">
+
+                        Login
+
+                    </button>
+
+                </form>
+
+                <hr />
+
+                <p class="text-center">
+
+                    Admin:
+                    admin / admin123
+
+                </p>
+
+                <p class="text-center">
+
+                    User:
+                    user / user123
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

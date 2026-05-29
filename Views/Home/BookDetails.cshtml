@@ -1,99 +1,33 @@
-﻿@{
-    ViewData["Title"] = "Book Details";
+﻿@model BasaBooksReplica.Models.Book
+
+@{
+    ViewData["Title"] = Model?.Title ?? "Book Details";
 }
 
-<div class="container page-section">
+<div class="container page-section mt-5">
+    <a asp-action="BestSellers" class="btn btn-secondary mb-4">← Back to Books</a>
 
     <div class="row">
-
-        <!-- IMAGE -->
-
-        <div class="col-md-5">
-
-            <img src="https://m.media-amazon.com/images/I/91bYsX41DVL.jpg"
-                 class="details-image" />
-
+        <div class="col-md-5 text-center">
+            <img src="@Model.ImageUrl" class="img-fluid rounded shadow-lg" style="max-height: 500px;" alt="@Model.Title" />
         </div>
-
-        <!-- DETAILS -->
 
         <div class="col-md-7">
+            <h1 class="display-5">@Model.Title</h1>
+            <h4 class="text-muted">@Model.Author</h4>
+            <h2 class="text-success mt-3">₱@Model.Price</h2>
+            <p><strong>Category:</strong> @Model.Category</p>
 
-            <span class="details-category">
-                Self Help
-            </span>
-
-            <h1 class="mt-3">
-                Atomic Habits
-            </h1>
-
-            <h4 class="text-muted">
-                James Clear
-            </h4>
-
-            <div class="details-rating mt-3">
-                ⭐⭐⭐⭐⭐
+            <div class="mt-4">
+                <a asp-action="AddToCart" asp-route-id="@Model.Id"
+                   class="btn btn-warning btn-lg me-3">
+                    Add to Cart 🛒
+                </a>
             </div>
 
-            <h2 class="details-price mt-4">
-                ₱899
-            </h2>
-
-            <p class="details-description mt-4">
-
-                Atomic Habits is a practical guide on how small daily habits
-                can create remarkable results over time. This bestselling book
-                teaches systems for success, productivity, discipline,
-                and self-improvement.
-
-            </p>
-
-            <div class="stock-box mt-4">
-
-                <strong>Stock Available:</strong> 25
-
-            </div>
-
-            <a asp-controller="Home"
-               asp-action="AddToCart"
-               class="details-btn mt-4 text-decoration-none d-inline-block">
-
-                Add to Cart 🛒
-
-            </a>
-
+            <hr class="my-4">
+            <h5>About this book</h5>
+            <p>A wonderful @Model.Category book written by @Model.Author. Perfect for readers who love this genre.</p>
         </div>
-
     </div>
-
-    <!-- REVIEWS -->
-
-    <div class="reviews-section mt-5">
-
-        <h3>
-            Customer Reviews
-        </h3>
-
-        <div class="review-card">
-
-            <h5>⭐⭐⭐⭐⭐ John D.</h5>
-
-            <p>
-                One of the best self-help books I've ever read.
-            </p>
-
-        </div>
-
-        <div class="review-card">
-
-            <h5>⭐⭐⭐⭐⭐ Maria S.</h5>
-
-            <p>
-                Very inspiring and easy to understand.
-            </p>
-
-        </div>
-
-    </div>
-
 </div>

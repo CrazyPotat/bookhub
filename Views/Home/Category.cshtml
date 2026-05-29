@@ -1,0 +1,46 @@
+﻿@model List<BasaBooksReplica.Models.Book>
+
+@{
+    ViewData["Title"] = "Category";
+}
+
+<div class="container mt-5">
+
+    <h1 class="mb-4">
+        @ViewBag.CategoryName Books
+    </h1>
+
+    <div class="row">
+
+        @foreach (var book in Model)
+        {
+            <div class="col-md-3 mb-4">
+
+                <div class="card h-100 shadow">
+
+                    <img src="@book.ImageUrl"
+                         class="card-img-top"
+                         style="height:300px; object-fit:cover;" />
+
+                    <div class="card-body">
+
+                        <h5>@book.Title</h5>
+                        <p>@book.Author</p>
+                        <h6>₱@book.Price</h6>
+
+                        <!-- FIXED BUTTON -->
+                        <a href="/Home/AddToCart/@book.Id"
+                           class="btn btn-warning w-100">
+                            Add To Cart
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

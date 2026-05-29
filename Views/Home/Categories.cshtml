@@ -1,9 +1,9 @@
 ﻿@{
-    ViewData["Title"] = "Book Categories";
+    ViewData["Title"] = "Information";
 }
 
 <style>
-    .categories-page {
+    .info-page {
         background-image: url('/images/background.png') !important;
         background-size: cover !important;
         background-position: center !important;
@@ -13,61 +13,56 @@
         position: relative;
     }
 
-    .category-container {
-        background: rgba(0, 0, 0, 0.4);
-        padding: 40px 20px;
+    .info-container {
+        background: rgba(0, 0, 0, 0.5);
+        padding: 50px 30px;
         border-radius: 15px;
         backdrop-filter: blur(5px);
-    }
-
-    .category-card {
-        background: white;
-        color: #333;
-        border-radius: 12px;
-        padding: 35px 20px;
+        color: white;
         text-align: center;
-        font-size: 1.5rem;
-        font-weight: 600;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-        transition: all 0.3s ease;
-        height: 100%;
     }
 
-        .category-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        .info-container h1 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+        }
+
+        .info-container p {
+            font-size: 1.2rem;
+            line-height: 2;
         }
 </style>
 
-<div class="categories-page">
+<div class="info-page">
     <div class="container">
-        <div class="category-container">
-            <h1 class="text-center mb-5" style="color: white; text-shadow: 3px 3px 10px rgba(0,0,0,0.8);">
-                Book Categories
-            </h1>
+        <div class="info-container">
 
-            <div class="row g-4 justify-content-center">
-                <div class="col-md-3 col-sm-6">
-                    <a href="/Home/Category?category=Fiction" class="text-decoration-none">
-                        <div class="category-card">Fiction</div>
-                    </a>
-                </div>
-                <div class="col-md-3 col-sm-6">
-                    <a href="/Home/Category?category=Horror" class="text-decoration-none">
-                        <div class="category-card">Horror</div>
-                    </a>
-                </div>
-                <div class="col-md-3 col-sm-6">
-                    <a href="/Home/Category?category=Romance" class="text-decoration-none">
-                        <div class="category-card">Romance</div>
-                    </a>
-                </div>
-                <div class="col-md-3 col-sm-6">
-                    <a href="/Home/Category?category=Self Help" class="text-decoration-none">
-                        <div class="category-card">Self Help</div>
-                    </a>
-                </div>
-            </div>
+            <h1>About Basa Books</h1>
+
+            <p>
+                Basa Books is located at Ayala Centrio Mall,
+                Cagayan De Oro City, Philippines.
+            </p>
+
+            <p>
+                We provide affordable and brand new books
+                for students, book lovers, and readers of all ages.
+            </p>
+
+            <p>
+                Our mission is to make reading more accessible
+                and enjoyable for everyone.
+            </p>
+
+            <p>
+                Open Daily: 9:00 AM - 9:00 PM
+            </p>
+
+            <p>
+                Contact Number: 09123456789
+            </p>
+
         </div>
     </div>
 </div>

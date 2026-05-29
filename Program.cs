@@ -1,4 +1,4 @@
-namespace BookHub
+namespace BasaBooksReplica
 {
     public class Program
     {
@@ -6,30 +6,40 @@ namespace BookHub
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // ADD MVC
+            // =========================
+            // SERVICES
+            // =========================
+
+            // MVC
             builder.Services.AddControllersWithViews();
 
-            // ADD SESSION
-            builder.Services.AddSession();
+            // REQUIRED FOR SESSION (IMPORTANT FIX)
+            builder.Services.AddDistributedMemoryCache();
+            builder.Services.AddSession(options =>
+            {
+                options.IdleTimeout = TimeSpan.FromMinutes(30); // session lifetime
+                options.Cookie.HttpOnly = true;
+                options.Cookie.IsEssential = true;
+            });
 
             var app = builder.Build();
 
-            // ERROR HANDLING
+            // =========================
+            // MIDDLEWARE PIPELINE
+            // =========================
+
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
-
                 app.UseHsts();
             }
 
             app.UseHttpsRedirection();
-
-            // ENABLE STATIC FILES
             app.UseStaticFiles();
 
             app.UseRouting();
 
-            // ENABLE SESSION
+            // SESSION (IMPORTANT: must be after UseRouting)
             app.UseSession();
 
             app.UseAuthorization();

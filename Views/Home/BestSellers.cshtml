@@ -1,391 +1,81 @@
-﻿@{
+﻿@model List<BasaBooksReplica.Models.Book>
+
+@{
     ViewData["Title"] = "Best Sellers";
 }
 
 <div class="container page-section">
-
-    <h1 class="mb-5 text-center">
-        Best Selling Books 🔥
-    </h1>
+    <h1 class="mb-5 text-center">Best Selling Books 🔥</h1>
 
     <div class="row">
-
-        <!-- BOOK 1 -->
-
-        <div class="col-md-3 mb-4">
-
-            <a asp-controller="Home"
-               asp-action="BookDetails"
-               class="text-decoration-none text-dark">
-
+        @foreach (var book in Model ?? new List<BasaBooksReplica.Models.Book>())
+        {
+            <div class="col-md-3 mb-4">
                 <div class="book-card">
-
-                    <img src="https://m.media-amazon.com/images/I/81bsw6fnUiL.jpg"
-                         class="book-image" />
+                    <img src="@book.ImageUrl" class="book-image" alt="@book.Title" />
 
                     <div class="book-info">
+                        <span class="book-category">@book.Category</span>
+                        <h4>@book.Title</h4>
+                        <p>@book.Author</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                        <h5>₱@book.Price</h5>
 
-                        <span class="book-category">
-                            Finance
-                        </span>
-
-                        <h4>
-                            Rich Dad Poor Dad
-                        </h4>
-
-                        <p>
-                            Robert Kiyosaki
-                        </p>
-
-                        <div class="rating">
-                            ⭐⭐⭐⭐⭐
-                        </div>
-
-                        <h5>
-                            ₱650
-                        </h5>
-
-                        <button class="buy-btn">
+                        <!-- View Details Button -->
+                        <a asp-controller="Home"
+                           asp-action="BookDetails"
+                           asp-route-id="@book.Id"
+                           class="btn btn-outline-primary btn-sm w-100 mb-2">
                             View Details
-                        </button>
+                        </a>
 
+                        <!-- Add to Cart Button -->
+                        <a asp-controller="Home"
+                           asp-action="AddToCart"
+                           asp-route-id="@book.Id"
+                           class="btn btn-warning btn-sm w-100">
+                            Add to Cart
+                        </a>
                     </div>
-
                 </div>
-
-            </a>
-
-        </div>
-
-        <!-- BOOK 2 -->
-
-        <div class="col-md-3 mb-4">
-
-            <a asp-controller="Home"
-               asp-action="BookDetails"
-               class="text-decoration-none text-dark">
-
-                <div class="book-card">
-
-                    <img src="https://m.media-amazon.com/images/I/91bYsX41DVL.jpg"
-                         class="book-image" />
-
-                    <div class="book-info">
-
-                        <span class="book-category">
-                            Self Help
-                        </span>
-
-                        <h4>
-                            Atomic Habits
-                        </h4>
-
-                        <p>
-                            James Clear
-                        </p>
-
-                        <div class="rating">
-                            ⭐⭐⭐⭐⭐
-                        </div>
-
-                        <h5>
-                            ₱899
-                        </h5>
-
-                        <button class="buy-btn">
-                            View Details
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </a>
-
-        </div>
-
-        <!-- BOOK 3 -->
-
-        <div class="col-md-3 mb-4">
-
-            <a asp-controller="Home"
-               asp-action="BookDetails"
-               class="text-decoration-none text-dark">
-
-                <div class="book-card">
-
-                    <img src="https://m.media-amazon.com/images/I/81YOuOGFCJL.jpg"
-                         class="book-image" />
-
-                    <div class="book-info">
-
-                        <span class="book-category">
-                            Fantasy
-                        </span>
-
-                        <h4>
-                            Harry Potter
-                        </h4>
-
-                        <p>
-                            J.K Rowling
-                        </p>
-
-                        <div class="rating">
-                            ⭐⭐⭐⭐☆
-                        </div>
-
-                        <h5>
-                            ₱750
-                        </h5>
-
-                        <button class="buy-btn">
-                            View Details
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </a>
-
-        </div>
-
-        <!-- BOOK 4 -->
-
-        <div class="col-md-3 mb-4">
-
-            <a asp-controller="Home"
-               asp-action="BookDetails"
-               class="text-decoration-none text-dark">
-
-                <div class="book-card">
-
-                    <img src="https://m.media-amazon.com/images/I/71aFt4+OTOL.jpg"
-                         class="book-image" />
-
-                    <div class="book-info">
-
-                        <span class="book-category">
-                            Adventure
-                        </span>
-
-                        <h4>
-                            The Alchemist
-                        </h4>
-
-                        <p>
-                            Paulo Coelho
-                        </p>
-
-                        <div class="rating">
-                            ⭐⭐⭐⭐⭐
-                        </div>
-
-                        <h5>
-                            ₱599
-                        </h5>
-
-                        <button class="buy-btn">
-                            View Details
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </a>
-
-        </div>
-
-        <!-- BOOK 5 -->
-
-        <div class="col-md-3 mb-4">
-
-            <a asp-controller="Home"
-               asp-action="BookDetails"
-               class="text-decoration-none text-dark">
-
-                <div class="book-card">
-
-                    <img src="https://m.media-amazon.com/images/I/81WcnNQ-TBL.jpg"
-                         class="book-image" />
-
-                    <div class="book-info">
-
-                        <span class="book-category">
-                            Horror
-                        </span>
-
-                        <h4>
-                            IT
-                        </h4>
-
-                        <p>
-                            Stephen King
-                        </p>
-
-                        <div class="rating">
-                            ⭐⭐⭐⭐☆
-                        </div>
-
-                        <h5>
-                            ₱720
-                        </h5>
-
-                        <button class="buy-btn">
-                            View Details
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </a>
-
-        </div>
-
-        <!-- BOOK 6 -->
-
-        <div class="col-md-3 mb-4">
-
-            <a asp-controller="Home"
-               asp-action="BookDetails"
-               class="text-decoration-none text-dark">
-
-                <div class="book-card">
-
-                    <img src="https://m.media-amazon.com/images/I/81iqZ2HHD-L.jpg"
-                         class="book-image" />
-
-                    <div class="book-info">
-
-                        <span class="book-category">
-                            Manga
-                        </span>
-
-                        <h4>
-                            One Piece Vol. 1
-                        </h4>
-
-                        <p>
-                            Eiichiro Oda
-                        </p>
-
-                        <div class="rating">
-                            ⭐⭐⭐⭐⭐
-                        </div>
-
-                        <h5>
-                            ₱499
-                        </h5>
-
-                        <button class="buy-btn">
-                            View Details
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </a>
-
-        </div>
-
-        <!-- BOOK 7 -->
-
-        <div class="col-md-3 mb-4">
-
-            <a asp-controller="Home"
-               asp-action="BookDetails"
-               class="text-decoration-none text-dark">
-
-                <div class="book-card">
-
-                    <img src="https://m.media-amazon.com/images/I/81eB+7+CkUL.jpg"
-                         class="book-image" />
-
-                    <div class="book-info">
-
-                        <span class="book-category">
-                            Psychology
-                        </span>
-
-                        <h4>
-                            The Psychology of Money
-                        </h4>
-
-                        <p>
-                            Morgan Housel
-                        </p>
-
-                        <div class="rating">
-                            ⭐⭐⭐⭐⭐
-                        </div>
-
-                        <h5>
-                            ₱820
-                        </h5>
-
-                        <button class="buy-btn">
-                            View Details
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </a>
-
-        </div>
-
-        <!-- BOOK 8 -->
-
-        <div class="col-md-3 mb-4">
-
-            <a asp-controller="Home"
-               asp-action="BookDetails"
-               class="text-decoration-none text-dark">
-
-                <div class="book-card">
-
-                    <img src="https://m.media-amazon.com/images/I/91uwocAMtSL.jpg"
-                         class="book-image" />
-
-                    <div class="book-info">
-
-                        <span class="book-category">
-                            Fiction
-                        </span>
-
-                        <h4>
-                            To Kill a Mockingbird
-                        </h4>
-
-                        <p>
-                            Harper Lee
-                        </p>
-
-                        <div class="rating">
-                            ⭐⭐⭐⭐⭐
-                        </div>
-
-                        <h5>
-                            ₱699
-                        </h5>
-
-                        <button class="buy-btn">
-                            View Details
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </a>
-
-        </div>
-
+            </div>
+        }
     </div>
-
 </div>
+
+<style>
+    .book-card {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        height: 100%;
+        transition: all 0.3s;
+    }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+    .book-image {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+    }
+
+    .book-info {
+        padding: 15px;
+        text-align: center;
+    }
+
+    .book-category {
+        font-size: 0.85rem;
+        color: #555;
+        background: #f8f9fa;
+        padding: 3px 10px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+</style>b

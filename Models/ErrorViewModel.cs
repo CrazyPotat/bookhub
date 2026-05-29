@@ -1,4 +1,4 @@
-namespace BookHub.Models
+namespace BasaBooksReplica.Models
 {
     public class ErrorViewModel
     {
